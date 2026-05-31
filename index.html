@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CGPA · GGSIPU</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ══ SCREEN 1 : Landing ══ -->
+  <div class="screen active" id="screen-landing">
+    <div class="landing-inner">
+      <div class="landing-top">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="64" rx="18" fill="var(--accent-soft)"/>
+            <path d="M32 17L9 28l23 10.5L55 28 32 17Z" stroke="var(--accent)" stroke-width="1.8" stroke-linejoin="round" fill="var(--accent)" fill-opacity="0.08"/>
+            <path d="M19 33v9c0 3.5 5.8 6 13 6s13-2.5 13-6v-9" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="55" y1="28" x2="55" y2="39" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="55" cy="41" r="2.5" fill="var(--accent)"/>
+          </svg>
+        </div>
+        <h1 class="brand-name">cgpa cooker<span class="dot">.</span></h1>
+        <p class="brand-sub"> GGSIPU</p>
+        <p class="brand-desc">See how cooked you are.</p>
+        <p class="brand-desc">Calculate your semester GPA or overall CGPA using the official IPU Ordinance&nbsp;11 grading scale.</p>
+      </div>
+      <div class="landing-bottom">
+        <p class="version-tag">Ordinance 11 · 10-point scale</p>
+        <button class="cta-btn" onclick="goTo('screen-select')">
+          Get Started
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 2 : Select mode ══ -->
+  <div class="screen" id="screen-select">
+    <div class="select-inner">
+      <div class="select-top">
+        <p class="select-eyebrow">What do you want to calculate?</p>
+        <h2 class="select-heading">Choose a mode</h2>
+      </div>
+      <div class="mode-cards">
+
+        <button class="mode-card" onclick="goTo('screen-semester')">
+          <div class="mode-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="12" fill="var(--accent-soft)"/>
+              <rect x="10" y="11" width="20" height="3" rx="1.5" fill="var(--accent)" opacity="0.25"/>
+              <rect x="10" y="17" width="14" height="3" rx="1.5" fill="var(--accent)" opacity="0.5"/>
+              <rect x="10" y="23" width="18" height="3" rx="1.5" fill="var(--accent)"/>
+            </svg>
+          </div>
+          <div class="mode-text">
+            <span class="mode-title">Semester GPA</span>
+            <span class="mode-desc">Enter marks &amp; credits for up to 8 subjects</span>
+          </div>
+          <svg class="mode-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+        <button class="mode-card" onclick="goTo('screen-overall')">
+          <div class="mode-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="40" height="40" rx="12" fill="var(--accent-soft)"/>
+              <rect x="9"  y="26" width="5" height="7" rx="1.5" fill="var(--accent)" opacity="0.25"/>
+              <rect x="17" y="20" width="5" height="13" rx="1.5" fill="var(--accent)" opacity="0.5"/>
+              <rect x="25" y="13" width="5" height="20" rx="1.5" fill="var(--accent)"/>
+            </svg>
+          </div>
+          <div class="mode-text">
+            <span class="mode-title">Overall CGPA</span>
+            <span class="mode-desc">Combine SGPAs across up to 8 semesters</span>
+          </div>
+          <svg class="mode-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+
+      </div>
+      <button class="back-btn" onclick="goTo('screen-landing')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 3 : Semester GPA ══ -->
+  <div class="screen" id="screen-semester">
+    <div class="calc-inner">
+      <div class="calc-header">
+        <button class="back-btn" onclick="goTo('screen-select')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back
+        </button>
+        <h2 class="calc-title">Semester GPA</h2>
+        <p class="calc-subtitle">Enter marks (or letter grade) + credits per subject</p>
+      </div>
+
+      <div class="col-labels">
+        <span>Subject</span>
+        <span>Grade / Marks</span>
+        <span>Credits</span>
+        <span></span>
+      </div>
+
+      <div id="subjects-list"></div>
+
+      <button class="add-btn" id="add-subject-btn" onclick="addSubject()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add subject
+      </button>
+
+      <div class="result-card">
+        <div class="result-main">
+          <span class="result-label">Semester GPA</span>
+          <span class="result-value" id="sem-gpa-val">—</span>
+        </div>
+        <div class="result-meta" id="sem-meta"></div>
+      </div>
+
+      <div class="grade-guide">
+        <p class="guide-title">IPU Ordinance 11 — Grade Scale</p>
+        <div class="guide-grid">
+          <span class="grade-pill">O = 10 <em>90–100</em></span>
+          <span class="grade-pill">A+ = 9 <em>75–89</em></span>
+          <span class="grade-pill">A = 8 <em>65–74</em></span>
+          <span class="grade-pill">B+ = 7 <em>55–64</em></span>
+          <span class="grade-pill">B = 6 <em>50–54</em></span>
+          <span class="grade-pill">C = 5 <em>45–49</em></span>
+          <span class="grade-pill">P = 4 <em>40–44</em></span>
+          <span class="grade-pill">F = 0 <em>&lt;40</em></span>
+        </div>
+        <p class="guide-note">Enter marks out of 100 (e.g. 87), a letter grade (e.g. A+), or a direct grade point (e.g. 8.5).</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 4 : Overall CGPA ══ -->
+  <div class="screen" id="screen-overall">
+    <div class="calc-inner">
+      <div class="calc-header">
+        <button class="back-btn" onclick="goTo('screen-select')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back
+        </button>
+        <h2 class="calc-title">Overall CGPA</h2>
+        <p class="calc-subtitle">Enter the SGPA for each completed semester</p>
+      </div>
+
+      <div class="col-labels sem-col-labels">
+        <span>Sem</span>
+        <span>SGPA</span>
+        <span></span>
+      </div>
+
+      <div id="sems-list"></div>
+
+      <button class="add-btn" id="add-sem-btn" onclick="addSem()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add semester
+      </button>
+
+      <div class="result-card" style="margin-top:1.5rem">
+        <div class="result-main">
+          <span class="result-label">Overall CGPA</span>
+          <span class="result-value" id="cgpa-val">—</span>
+        </div>
+        <div class="result-meta" id="cgpa-meta"></div>
+      </div>
+
+      <p class="guide-note" style="margin-top:1rem">Placement ki umeed abhi bhi zinda hai?</p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
